@@ -1,0 +1,11 @@
+services:
+  financeiq:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      FINANCEIQ_BOOTSTRAP_TOKEN: ${FINANCEIQ_BOOTSTRAP_TOKEN:?set a strong token}
+      FINANCEIQ_DEMO: ${FINANCEIQ_DEMO:-false}
+    volumes: ["finance-data:/data"]
+    restart: unless-stopped
+volumes:
+  finance-data:
